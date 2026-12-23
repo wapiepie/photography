@@ -6,7 +6,5 @@ const FILES = [
 {% for f in site.static_files %}{% if f.path contains '/photos/' %}{{ f.path | jsonify }},
 {% endif %}{% endfor %}];
 
-// The first photos, stored on wapiepie.github.io. Delete a line to remove one.
-const FIRST_PHOTOS = [
-  
-];
+// Extra photos from other places. Empty for now, but the website needs this line.
+const FIRST_PHOTOS = [];
