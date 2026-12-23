@@ -1,204 +1,198 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wafiy | Photography</title>
+<title>Wafiy Sidik Photography</title>
 <meta name="description" content="Photography by Muhammad Wafiy Bin Sidik: events, portraits, wildlife and architecture. Based in Pekan, Pahang, Malaysia.">
-<meta property="og:title" content="Wafiy | Photography">
-<meta property="og:description" content="Events, portraits, wildlife and architecture.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* COLOURS: change these to restyle the whole site */
-:root{--bg:#0F1F16;--surface:#14281c;--ink:#EAF3E7;--muted:#9fb5a6;--line:#23402e;--accent:#A7F432;--accent-ink:#0F1F16}
-[data-theme="light"]{--bg:#EAF3E7;--surface:#f6faf4;--ink:#0F1F16;--muted:#4d6556;--line:#cfe0ca;--accent:#2a7462;--accent-ink:#fff}
-
+:root{--ink:#161616;--soft:#6b6b6b;--line:#e4e4e4;--gap:10px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-img{display:block;max-width:100%}
+body{font:16px/1.55 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
+img{display:block;width:100%}
 a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-h1,h2,.logo,.mail{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08}
-h2{font-size:clamp(30px,4vw,46px)}
-.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1:focus{outline:0}
+h1,h2{font-weight:500;font-size:clamp(28px,3.2vw,42px);line-height:1.12;letter-spacing:-.025em}
+.wrap{max-width:1600px;margin:0 auto;padding:0 28px}
 
-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-size:20px;text-decoration:none}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:500}
-.links a{text-decoration:none;color:var(--muted)}
-.links a:hover{color:var(--ink)}
-.theme{background:none;border:1px solid var(--line);width:36px;height:36px;border-radius:50%}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;height:88px}
+header a{text-decoration:none}
+.logo{font-weight:600;font-size:18px;letter-spacing:-.01em}
+nav{display:flex;gap:32px;font-size:15px}
+nav a:hover,.back:hover{text-decoration:underline;text-underline-offset:5px}
 
-.hero{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 64px);min-height:540px;max-height:900px}
-.hero-text{align-self:center;padding:40px 48px 40px max(24px,calc((100vw - 1280px)/2 + 24px))}
-.hero h1{font-size:clamp(40px,5.2vw,76px);text-wrap:balance}
-.hero p{font-size:18px;color:var(--muted);max-width:44ch;margin:24px 0 32px}
-.hero>img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;min-height:0}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{padding:12px 22px;border-radius:99px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--ink)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* folders: the newest is the large one */
+.folders{display:grid;grid-template-columns:repeat(4,1fr);gap:28px var(--gap)}
+.folder{display:flex;flex-direction:column;text-decoration:none;min-width:0}
+.folder div{aspect-ratio:4/5;background:#f3f3f3;overflow:hidden}
+.folder img{height:100%;object-fit:cover}
+.folder:first-child{grid-column:span 2;grid-row:span 2}
+.folder:first-child div{aspect-ratio:auto;flex:1 1 0;min-height:0}
+.folder b{font-weight:500;margin-top:10px;overflow-wrap:anywhere}
+.folder:hover b{text-decoration:underline;text-underline-offset:4px}
+.folder small{font-size:14px;color:var(--soft)}
 
-section{padding:88px 0}
-.head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{font-size:14px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--muted)}
-.filters button:hover{color:var(--ink)}
-.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* photo wall */
+.top{padding:20px 0 36px}
+.back{display:inline-block;font-size:15px;color:var(--soft);text-decoration:none;margin-bottom:22px}
+.top p{color:var(--soft);margin-top:8px}
+.wall{columns:var(--cols,4);column-gap:var(--gap)}
+.wall.one{max-width:900px}
+.photo{position:relative;break-inside:avoid;margin-bottom:var(--gap);background:#f3f3f3}
+.photo button{display:block;width:100%;cursor:zoom-in}
+.photo img{min-height:80px}
+.photo a{position:absolute;right:10px;bottom:10px;width:40px;height:40px;display:grid;place-items:center;background:#fff;border-radius:50%}
+.photo a:hover{background:var(--ink);color:#fff}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-/* Rows fill the width while every photo keeps its own shape (--r = width / height) */
-.gallery{display:flex;flex-wrap:wrap;gap:28px 14px}
-.gallery button{--r:1.5;flex:var(--r) 1 calc(var(--r)*320px);max-width:calc(var(--r)*580px);min-width:0;background:none;border:0;text-align:left;cursor:zoom-in}
-.gallery img{width:100%;aspect-ratio:var(--r);object-fit:cover;background:var(--surface)}
-.gallery span{display:block;font-size:14px;margin-top:10px;line-height:1.4}
-.gallery small{font-size:14px;color:var(--muted);display:block}
-.missing{display:grid;place-items:center;aspect-ratio:1.5;padding:20px;background:var(--surface);color:var(--muted);text-align:center;overflow-wrap:anywhere}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:110px;padding-top:56px;border-top:1px solid var(--line)}
+.info p{max-width:52ch;margin-top:18px;color:var(--soft)}
+.info .mail{display:inline-block;margin-top:18px;font-size:18px;text-underline-offset:5px;overflow-wrap:anywhere}
+.info ul{list-style:none;display:flex;gap:24px;margin-top:18px}
+.info li a{text-underline-offset:5px}
+footer{padding:88px 0 32px;font-size:14px;color:var(--soft)}
 
-.about{background:var(--surface)}
-.about .wrap{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:center}
-.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
-.about p{max-width:60ch;margin-top:20px;font-size:18px}
-.about p+p{color:var(--muted);font-size:16px}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#fff;color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:72px minmax(0,1fr) 72px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.bar button{padding:10px 0}
+.bar div{display:flex;gap:28px}
+#big{width:100%;height:100%;object-fit:contain;padding:0 28px;min-height:0}
+.save{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:#fff;text-decoration:none;padding:11px 20px;font-weight:500}
+.save:hover{background:#3a3a3a}
 
-.contact p{color:var(--muted);max-width:52ch;margin:18px 0 28px}
-.mail{display:inline-block;font-size:clamp(19px,3.8vw,48px);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:.22em;margin-bottom:36px;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
-
-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#07100b;color:#EAF3E7}
-dialog[open]{display:grid;grid-template-rows:1fr auto}
-dialog figure{min-height:0;display:grid;place-items:center;padding:20px 76px 0}
-dialog figure img{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
-.bar{display:flex;justify-content:space-between;gap:16px;padding:16px 24px;font-size:14px}
-dialog button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(7,16,11,.7);font-size:24px;line-height:1}
-#prev{left:14px;top:calc(50% - 24px)}#next{right:14px;top:calc(50% - 24px)}#close{right:14px;top:14px}
-
-@media(max-width:760px){
-  .hero{grid-template-columns:1fr;height:auto;max-height:none}
-  .hero>img{order:-1;height:56vh}
-  .hero-text{padding:36px 24px 16px}
-  section{padding:60px 0}
-  .links{gap:18px}.links .wide{display:none}
-  .gallery button{flex:1 1 100%;max-width:none}
-  .about .wrap{grid-template-columns:1fr;gap:32px}.about img{max-width:240px}
-  dialog figure{padding:70px 0 0}
-  #prev,#next{top:auto;bottom:64px}
+@media(max-width:1000px){.wall{columns:min(var(--cols,4),3)}.folders{grid-template-columns:repeat(2,1fr)}.folder:first-child{grid-row:auto}.folder:first-child div{flex:none;aspect-ratio:4/3}}
+@media(max-width:640px){
+  .wrap,.bar{padding-left:16px;padding-right:16px}#big{padding:0}
+  header .wrap{height:68px}nav{gap:18px;font-size:14px}.logo{font-size:16px}
+  .wall{columns:min(var(--cols,4),2)}
+  .info{grid-template-columns:1fr;gap:56px;margin-top:72px;padding-top:40px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <a class="logo" href="#top">Wafiy<span>.</span></a>
-  <div class="links">
-    <a href="#photos">Photos</a>
-    <a href="#about" class="wide">About</a>
-    <a href="#contact">Contact</a>
-    <a href="https://wapiepie.github.io/" class="wide">Games &amp; software</a>
-    <button class="theme" id="theme" aria-label="Switch between light and dark">☀</button>
-  </div>
-</div></nav>
+<header><div class="wrap">
+  <a class="logo" href="#">Wafiy Sidik</a>
+  <nav><a href="#">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
 
-<header class="hero" id="top">
-  <div class="hero-text">
-    <h1>Hi, I'm Wafiy. I photograph people, places and wildlife.</h1>
-    <p>Events, portraits, animals and architecture, shot with an eye for light, motion and composition.</p>
-    <div class="btns">
-      <a class="btn primary" href="#photos">See the photos</a>
-      <a class="btn" href="#contact">Contact me</a>
+<main class="wrap">
+  <div id="home">
+    <div class="folders" id="folders"></div>
+    <div class="info">
+      <section id="about">
+        <h2>About</h2>
+        <p>I'm Muhammad Wafiy Bin Sidik, a Graphic &amp; Multimedia Technology student at UMPSA in Pekan, Pahang. I photograph events, people, wildlife and architecture.</p>
+        <p>I also work in video. In 2022 a short film I made with a team was recognised at the JCS International Young Creative Awards.</p>
+      </section>
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>For an event, a portrait or a collaboration, email me the date, the place and what you need.</p>
+        <a class="mail" href="mailto:muhdwafiysidik7861@gmail.com">muhdwafiysidik7861@gmail.com</a>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/muhammadwafiy" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://wapiepie.github.io/">Games and software</a></li>
+        </ul>
+      </section>
     </div>
   </div>
-  <!-- HERO PHOTO: change the file name to use another picture -->
-  <img src="/photo-3.webp" alt="Monitor lizard on a tree stump under a heat lamp">
-</header>
 
-<main>
-<section id="photos"><div class="wrap">
-  <div class="head"><h2>Photos</h2><div class="filters" id="filters"></div></div>
-  <div class="gallery" id="gallery"></div>
-</div></section>
-
-<section id="about" class="about"><div class="wrap">
-  <img src="/wafiy.webp" alt="Portrait of Wafiy">
-  <div>
-    <h2>About me</h2>
-    <p>I'm Muhammad Wafiy Bin Sidik, a Graphic &amp; Multimedia Technology student at UMPSA in Pekan, Pahang.</p>
-    <p>I also work in video. In 2022 a short film I made with a team was recognised at the JCS International Young Creative Awards. When I'm not holding a camera, I build games and software.</p>
+  <div id="album" hidden>
+    <div class="top">
+      <a class="back" href="#">All folders</a>
+      <h1 id="title" tabindex="-1"></h1>
+      <p id="meta"></p>
+    </div>
+    <div class="wall" id="wall"></div>
   </div>
-</div></section>
-
-<section id="contact" class="contact"><div class="wrap">
-  <h2>Let's take some photos</h2>
-  <p>Have an event, a portrait or a collaboration in mind? Email me with the date, the place and what you need.</p>
-  <a class="mail" href="mailto:muhdwafiysidik7861@gmail.com">muhdwafiysidik7861@gmail.com</a>
-  <div class="btns">
-    <a class="btn" href="https://www.linkedin.com/in/muhammadwafiy" target="_blank" rel="noopener">LinkedIn</a>
-    <!-- INSTAGRAM: put your username in the link, then delete the arrows around the next line
-    <a class="btn" href="https://www.instagram.com/YOUR_USERNAME" target="_blank" rel="noopener">Instagram</a>
-    -->
-  </div>
-</div></section>
 </main>
 
-<footer><div class="wrap">© <span id="yr">2026</span> Muhammad Wafiy Bin Sidik. Please ask before using any photo.</div></footer>
+<footer><div class="wrap">© <span id="yr">2026</span> Muhammad Wafiy Bin Sidik. Photos are free to download. Please credit me when you share them.</div></footer>
 
 <dialog id="viewer" aria-label="Photo viewer">
-  <figure><img id="big" alt=""></figure>
-  <div class="bar"><span id="cap"></span><span id="count"></span></div>
-  <button id="prev" aria-label="Previous photo">‹</button>
-  <button id="next" aria-label="Next photo">›</button>
-  <button id="close" aria-label="Close">×</button>
+  <div class="bar"><span id="count"></span><button id="close">Close</button></div>
+  <img id="big" alt="">
+  <div class="bar"><div><button id="prev">Previous</button><button id="next">Next</button></div><a class="save" id="save">Download</a></div>
 </dialog>
 
 <script src="photos.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-
-// light / dark
-function setTheme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀':'☾';try{localStorage.setItem('photo-theme',t)}catch(e){}}
-let saved;try{saved=localStorage.getItem('photo-theme')}catch(e){}
-setTheme(saved==='light'?'light':'dark');
-$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+const make=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>';
 $('yr').textContent=new Date().getFullYear();
 
-// gallery
-const all=typeof PHOTOS==='undefined'?[]:PHOTOS;
-let shown=all,at=0;
-const src=p=>p.file.startsWith('/')?p.file:'photos/'+encodeURIComponent(p.file);
-function make(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
-
-function draw(cat){
-  shown=cat==='All'?all:all.filter(p=>p.category===cat);
-  [...$('filters').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===cat));
-  $('gallery').replaceChildren(...shown.map((p,i)=>{
-    const b=make('button'),img=make('img');
-    img.alt=p.alt||p.title||'';img.loading='lazy';
-    img.onload=()=>b.style.setProperty('--r',img.naturalWidth/img.naturalHeight);
-    img.onerror=()=>{const m=make('div','Cannot find '+src(p)+'. Check the spelling and capital letters.');m.className='missing';img.replaceWith(m)};
-    img.src=src(p);
-    b.append(img,make('span',p.title),make('small',p.category));
-    b.onclick=()=>{show(i);$('viewer').showModal()};
-    return b;
-  }));
+// Build the folders. "2026-12-23 Beach day" becomes "Beach day", dated 23 December 2026.
+const albums=new Map();
+function add(folder,url){
+  const m=folder.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?[\s_-]*(.*)$/);
+  if(!albums.has(folder)){
+    const day=m&&new Date(+m[1],m[2]-1,+(m[3]||1));
+    albums.set(folder,{id:folder,sort:m?m[1]+m[2]+(m[3]||'00'):'',
+      date:m?day.toLocaleDateString('en-GB',{day:m[3]&&'numeric',month:'long',year:'numeric'}):'',
+      title:(m?m[4]:folder).replace(/_/g,' ')||'Untitled',photos:[]});
+  }
+  albums.get(folder).photos.push(url);
 }
-if(all.length){
-  ['All',...new Set(all.map(p=>p.category).filter(Boolean))].forEach(c=>{const b=make('button',c);b.onclick=()=>draw(c);$('filters').append(b)});
-  draw('All');
-}else $('gallery').append(make('p','No photos to show. Check photos.js for a missing comma or quote mark.'));
+if(typeof FILES!=='undefined'){
+  FILES.filter(p=>/\.(jpe?g|png|webp|gif|avif)$/i.test(p)).forEach(p=>{
+    const parts=p.split('/').slice(p.startsWith('/')?2:1);
+    add(parts.length>1?parts[0]:'More photos','photos/'+parts.map(encodeURIComponent).join('/'));
+  });
+  FIRST_PHOTOS.forEach(p=>add(p.folder,p.file));
+}
+const isCover=u=>/\/cover\.\w+$/i.test(u);
+const list=[...albums.values()].sort((a,b)=>b.sort.localeCompare(a.sort));
+list.forEach(a=>{if(a.sort)a.photos.sort((x,y)=>x.localeCompare(y,'en',{numeric:true}));a.cover=a.photos.find(isCover)||a.photos[0]});
+const count=a=>a.photos.length+(a.photos.length===1?' photo':' photos');
+const link=a=>'#folder/'+encodeURIComponent(a.id);
+const fileName=u=>decodeURIComponent(u.split('/').pop());
 
-// full-screen viewer
+$('folders').append(...list.map(a=>make('a',{className:'folder',href:link(a)},
+  make('div',{},make('img',{src:a.cover,alt:''})),
+  make('b',{textContent:a.title}),
+  make('small',{textContent:[a.date,count(a)].filter(Boolean).join(', ')}))));
+if(!list.length)$('folders').append(make('p',{textContent:'No photos yet.'}));
+
+// Show the folders, or the photos inside one
+let open=null,at=0;
+function route(){
+  const hash=location.hash.slice(1);
+  if($('viewer').open)$('viewer').close();
+  let id='';try{id=decodeURIComponent(hash.replace(/^folder\//,''))}catch(e){}
+  open=hash.startsWith('folder/')?list.find(a=>a.id===id):null;
+  $('home').hidden=!!open;$('album').hidden=!open;
+  document.title=(open?open.title+' | ':'')+'Wafiy Sidik Photography';
+  if(!open){const s=hash&&$(hash);if(s)s.scrollIntoView();else scrollTo(0,0);return}
+  $('title').textContent=open.title;
+  $('meta').textContent=[open.date,count(open)].filter(Boolean).join(', ');
+  $('wall').style.setProperty('--cols',Math.min(4,open.photos.length));
+  $('wall').classList.toggle('one',open.photos.length===1);
+  $('wall').replaceChildren(...open.photos.map((u,i)=>{
+    const n='photo '+(i+1)+' from '+open.title;
+    return make('div',{className:'photo'},
+      make('button',{ariaLabel:'Open '+n,onclick:()=>{show(i);$('viewer').showModal()}},make('img',{src:u,alt:n,loading:i<8?'eager':'lazy'})),
+      make('a',{href:u,download:fileName(u),title:'Download',ariaLabel:'Download '+n,innerHTML:ICON}));
+  }));
+  scrollTo(0,0);$('title').focus({preventScroll:true});
+}
+addEventListener('hashchange',route);route();
+
+// Full-screen viewer
 function show(i){
-  at=(i+shown.length)%shown.length;const p=shown[at];
-  $('big').src=src(p);$('big').alt=p.alt||p.title||'';
-  $('cap').textContent=p.title||'';$('count').textContent=(at+1)+' of '+shown.length;
+  const n=open.photos.length;at=(i+n)%n;const u=open.photos[at];
+  $('big').src=u;$('big').alt='Photo '+(at+1)+' from '+open.title;
+  $('count').textContent=(at+1)+' of '+n;$('save').href=u;$('save').download=fileName(u);
+  $('prev').hidden=$('next').hidden=n<2;
 }
 $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('close').onclick=()=>$('viewer').close();
-$('viewer').onclick=e=>{if(e.target.tagName==='FIGURE')$('viewer').close()};
 $('viewer').onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};
 let x0=0;
 $('viewer').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
