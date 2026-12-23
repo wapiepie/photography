@@ -8,9 +8,5 @@ const FILES = [
 
 // The first photos, stored on wapiepie.github.io. Delete a line to remove one.
 const FIRST_PHOTOS = [
-  { folder: "Wildlife", file: "/photo-3.webp" },
-  { folder: "Portrait", file: "/photo-2.webp" },
-  { folder: "Event", file: "/photo-1.webp" },
-  { folder: "Lifestyle", file: "/photo-4.webp" },
-  { folder: "Architecture", file: "/photo-5.webp" },
+  
 ];
