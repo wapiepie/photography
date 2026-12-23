@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--night:#050807;--ink:#12161a;--soft:#5d666e;--blue:#2f68f5}.pile{z-index:1}.about,.about .wrap{position:relative}.about::before{content:"";position:absolute;inset:0 0 -90px;background:linear-gradient(transparent,#fff 40px,#fff calc(100% - 90px),transparent)}
+:root{--night:#050807;--ink:#12161a;--soft:#5d666e;--blue:#2f68f5}.pile{z-index:1}.about,.about .wrap{position:relative}.about::before{content:"";position:absolute;inset:0 0 -90px;background:linear-gradient(transparent,#fff 40px,#fff calc(100% - 90px),transparent)}.years{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-46px 0 74px}.years:empty{display:none}.years button{padding:8px 18px;border-radius:99px;font-size:14px;font-weight:600;color:#c3ccd0;background:#1b2226}.years button:hover{color:#fff}.years button[aria-pressed=true]{background:#fff;color:var(--ink)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font:500 16px/1.6 Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
@@ -336,6 +336,14 @@ $('viewer').onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRig
 let x0=0;
 $('viewer').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 $('viewer').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(at+(d<0?1:-1))});
+// Year buttons, made from the dates in the folder names. They show when there are more than 6 folders.
+const cards=[...$('list').children],yearOf=a=>a.sort.slice(0,4)||'Other',years=[...new Set(list.map(yearOf))];
+let year='All',full=false;
+function filter(){cards.forEach((c,i)=>c.hidden=year==='All'?!full&&i>5:yearOf(list[i])!==year);$('more').hidden=year!=='All'||full||cards.length<7;[...$('years').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===year))}
+$('more').onclick=()=>{full=true;filter();cards[6].focus({preventScroll:true})};
+$('list').before(make('div',{className:'years',id:'years'}));
+if(list.length>6&&years.length>1)$('years').append(...['All',...years].map(y=>make('button',{textContent:y,onclick:()=>{year=y;filter()}})));
+filter();
 </script>
 </body>
 </html>
