@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wafiy Sidik Photography</title>
-<meta name="description" content="Photography by Muhammad Wafiy Bin Sidik: events, portraits, wildlife and architecture. Based in Pekan, Pahang, Malaysia.">
+<title>Wapie Photography</title>
+<meta name="description" content="Photos by Wapie, a hobby street photographer from Sabah, Malaysia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
@@ -36,19 +36,11 @@ nav a[aria-current]{color:#fff}
 .night{position:relative;background:var(--night);color:#fff}
 .lines{position:absolute;inset:0;background-size:1100px;pointer-events:none}
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
-/* the scene is one box that covers the screen: photo, then the name, then the person cut out on top */
-.scene{--w:max(100vw,150vh);--w:max(100vw,150svh);position:absolute;left:50%;top:calc((100vh - var(--w)/1.5)*.45);top:calc((100svh - var(--w)/1.5)*.45);width:var(--w);aspect-ratio:3/2;margin-left:calc(var(--w)/-2)}
-.scene img{position:absolute;inset:0}
-.scene .person{inset:38.574% auto auto 43.62%;width:11.719%}
-/* --p is where the person stands across the photo; the two words sit on either side */
-.hero h1{--p:49.3%;--s:15.2vw;position:absolute;left:0;right:0;top:50.5%;font-size:var(--s);line-height:1;letter-spacing:-.045em;white-space:nowrap;translate:var(--mx,0) var(--my,0)}
-.hero h1 span{position:absolute;bottom:-.2em}
-.hero h1 span:first-child{right:calc(100% - var(--p) + .21em)}
-.hero h1 span:last-child{left:calc(var(--p) + .23em)}
-.hero h1 small{display:block;font-size:.18em;font-weight:600;letter-spacing:-.01em;margin:0 0 -.1em .2em}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 45%}
+.hero h1{font-size:clamp(44px,5vw,84px)}
 .vignette{position:absolute;inset:0;background:linear-gradient(transparent 72%,var(--night)),radial-gradient(ellipse 78% 82% at 50% 52%,transparent 38%,rgba(3,8,14,.2) 62%,rgba(3,8,14,.5) 82%,rgba(3,8,14,.8))}
 .hero .wrap{position:relative;height:100%;max-width:1480px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:56px}
-.hero p{max-width:330px}
+.hero p{max-width:330px;margin-top:12px}
 .hero .btn{color:#fff}
 
 /* folders */
@@ -135,8 +127,6 @@ dialog[open]{display:grid;grid-template-rows:72px minmax(0,1fr) 80px}
   dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}
   #album{padding:104px 14px 40px}.wall{columns:min(var(--cols,4),2)}
 }
-/* tall screens: the person is bigger next to the words, so lift the name to head height */
-@media(max-aspect-ratio:1/1){.hero h1{--s:15vw;top:44%}.hero h1 span:first-child{right:calc(100% - var(--p) + .36em)}.hero h1 span:last-child{left:calc(var(--p) + .34em)}.hero h1 small{font-size:.32em;margin-bottom:.05em}}
 /* phones have no pointer to hover with, so the photos already stick out */
 @media(hover:none){
   .prints img:nth-child(1){transform:translate(-7%,-22%) rotate(-8deg)}
@@ -157,16 +147,15 @@ dialog[open]{display:grid;grid-template-rows:72px minmax(0,1fr) 80px}
 <div id="site">
   <div class="night">
     <div class="lines" id="l1"></div>
-    <!-- OPENING PHOTO: home.jpg is the photo, home-person.png is the same person cut out so the name sits behind them. Change both together. -->
+    <!-- OPENING PHOTO: to change it, upload another wide photo named home.jpg -->
     <header class="hero" id="home">
-      <div class="scene">
-        <img src="home.jpg" alt="Man in a white shirt standing in shallow waves, looking out to sea">
-        <h1 id="name"><span><small>Hi, I'm</small>Wafiy</span> <span>Sidik</span></h1>
-        <img class="person" src="home-person.png" alt="">
-      </div>
+      <img src="home.jpg" alt="Man in a white shirt standing in shallow waves, looking out to sea">
       <div class="vignette"></div>
       <div class="wrap">
-        <p>I photograph events, people, wildlife and architecture in Pahang, Malaysia.</p>
+        <div>
+          <h1>Wapie</h1>
+          <p>Street photographer from Sabah, Malaysia.<br>I shoot just as a hobby.</p>
+        </div>
         <a class="btn" href="#folders">See the photos</a>
       </div>
     </header>
@@ -300,14 +289,6 @@ function mark(){
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);addEventListener('load',mark);
 if(document.fonts)document.fonts.ready.then(mark);
 
-// The name drifts a little with the mouse, and sinks behind the person as you scroll
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const n=$('name').style;let mx=0,my=0;
-  const drift=()=>{n.setProperty('--mx',mx+'px');n.setProperty('--my',my+Math.min(scrollY,innerHeight)*.32+'px')};
-  $('home').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=(.5-e.clientX/innerWidth)*36;my=(.5-e.clientY/innerHeight)*14;drift()}});
-  addEventListener('scroll',drift,{passive:true});
-}
-
 // Show the main page, or the photos inside one folder
 
 function route(){
@@ -316,7 +297,7 @@ function route(){
   let id='';try{id=decodeURIComponent(hash.replace(/^folder\//,''))}catch(e){}
   open=hash.startsWith('folder/')?list.find(a=>a.id===id):null;
   $('site').hidden=!!open;$('album').hidden=!open;
-  document.title=(open?open.title+' | ':'')+'Wafiy Sidik Photography';
+  document.title=(open?open.title+' | ':'')+'Wapie Photography';
   if(open){
     $('title').textContent=open.title;$('meta').textContent=info(open);
     $('wall').style.setProperty('--cols',Math.min(4,open.photos.length));
