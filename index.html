@@ -36,14 +36,20 @@ nav a[aria-current]{color:#fff}
 .night{position:relative;background:var(--night);color:#fff}
 .lines{position:absolute;inset:0;background-size:1100px;pointer-events:none}
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
-.hero>img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--night))}
-.hero .wrap{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1320px}
-.hero h1{font-size:clamp(46px,6.4vw,92px)}
-.hero h1 span{display:block}
-.hero p{justify-self:end;max-width:270px;color:#c9d1d4}
-.hero .btn{margin-top:28px}
-.hero p .btn{color:#fff}
+/* the scene is one box that covers the screen: photo, then the name, then the person cut out on top */
+.scene{--w:max(100vw,150vh);--w:max(100vw,150svh);position:absolute;left:50%;top:calc((100vh - var(--w)/1.5)*.45);top:calc((100svh - var(--w)/1.5)*.45);width:var(--w);aspect-ratio:3/2;margin-left:calc(var(--w)/-2)}
+.scene img{position:absolute;inset:0}
+.scene .person{inset:38.574% auto auto 43.62%;width:11.719%}
+/* --p is where the person stands across the photo; the two words sit on either side */
+.hero h1{--p:49.3%;--s:15.2vw;position:absolute;left:0;right:0;top:50.5%;font-size:var(--s);line-height:1;letter-spacing:-.045em;white-space:nowrap;translate:var(--mx,0) var(--my,0)}
+.hero h1 span{position:absolute;bottom:-.2em}
+.hero h1 span:first-child{right:calc(100% - var(--p) + .21em)}
+.hero h1 span:last-child{left:calc(var(--p) + .23em)}
+.hero h1 small{display:block;font-size:.18em;font-weight:600;letter-spacing:-.01em;margin:0 0 -.1em .2em}
+.vignette{position:absolute;inset:0;background:linear-gradient(transparent 72%,var(--night)),radial-gradient(ellipse 78% 82% at 50% 52%,transparent 38%,rgba(3,8,14,.2) 62%,rgba(3,8,14,.5) 82%,rgba(3,8,14,.8))}
+.hero .wrap{position:relative;height:100%;max-width:1480px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:56px}
+.hero p{max-width:330px}
+.hero .btn{color:#fff}
 
 /* folders */
 .folders-sec{padding:90px 0 150px}
@@ -121,15 +127,16 @@ dialog[open]{display:grid;grid-template-rows:72px minmax(0,1fr) 80px}
 }
 @media(max-width:640px){
   nav a{padding:8px 13px}
-  .hero>img{height:78%;bottom:22%}.hero::after{height:62%}
-  .hero .wrap{grid-template-columns:1fr;align-content:end;gap:16px;padding-bottom:44px}
-  .hero p{justify-self:start;max-width:none}.hero .btn{margin-top:18px}
+  .vignette{background:linear-gradient(transparent 60%,var(--night)),linear-gradient(rgba(3,8,14,.6),transparent 34%),radial-gradient(ellipse 130% 80% at 50% 50%,transparent 40%,rgba(3,8,14,.7))}
+  .hero .wrap{flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:18px;padding-bottom:36px}
   .folders-sec{padding:118px 0 100px}.about{padding-top:96px}
   .folders{grid-template-columns:1fr;gap:92px;padding:0 14px}
   .pile{height:560px}
   dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}
   #album{padding:104px 14px 40px}.wall{columns:min(var(--cols,4),2)}
 }
+/* tall screens: the person is bigger next to the words, so lift the name to head height */
+@media(max-aspect-ratio:1/1){.hero h1{--s:15vw;top:44%}.hero h1 span:first-child{right:calc(100% - var(--p) + .36em)}.hero h1 span:last-child{left:calc(var(--p) + .34em)}.hero h1 small{font-size:.32em;margin-bottom:.05em}}
 /* phones have no pointer to hover with, so the photos already stick out */
 @media(hover:none){
   .prints img:nth-child(1){transform:translate(-7%,-22%) rotate(-8deg)}
@@ -150,12 +157,17 @@ dialog[open]{display:grid;grid-template-rows:72px minmax(0,1fr) 80px}
 <div id="site">
   <div class="night">
     <div class="lines" id="l1"></div>
-    <!-- OPENING PHOTO: change the file name to use another picture. Dark photos work best. -->
+    <!-- OPENING PHOTO: home.jpg is the photo, home-person.png is the same person cut out so the name sits behind them. Change both together. -->
     <header class="hero" id="home">
-      <img src="/photo-3.webp" alt="Monitor lizard on a tree stump under a heat lamp">
+      <div class="scene">
+        <img src="home.jpg" alt="Man in a white shirt standing in shallow waves, looking out to sea">
+        <h1 id="name"><span><small>Hi, I'm</small>Wafiy</span> <span>Sidik</span></h1>
+        <img class="person" src="home-person.png" alt="">
+      </div>
+      <div class="vignette"></div>
       <div class="wrap">
-        <h1><span>Hi, I'm</span><span>Wafiy</span><span>Sidik</span></h1>
-        <p>I photograph events, people, wildlife and architecture in Pahang, Malaysia.<br><a class="btn" href="#folders">See the photos</a></p>
+        <p>I photograph events, people, wildlife and architecture in Pahang, Malaysia.</p>
+        <a class="btn" href="#folders">See the photos</a>
       </div>
     </header>
     <section class="folders-sec" id="folders"><div class="wrap">
@@ -287,6 +299,14 @@ function mark(){
 }
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);addEventListener('load',mark);
 if(document.fonts)document.fonts.ready.then(mark);
+
+// The name drifts a little with the mouse, and sinks behind the person as you scroll
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const n=$('name').style;let mx=0,my=0;
+  const drift=()=>{n.setProperty('--mx',mx+'px');n.setProperty('--my',my+Math.min(scrollY,innerHeight)*.32+'px')};
+  $('home').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=(.5-e.clientX/innerWidth)*36;my=(.5-e.clientY/innerHeight)*14;drift()}});
+  addEventListener('scroll',drift,{passive:true});
+}
 
 // Show the main page, or the photos inside one folder
 
